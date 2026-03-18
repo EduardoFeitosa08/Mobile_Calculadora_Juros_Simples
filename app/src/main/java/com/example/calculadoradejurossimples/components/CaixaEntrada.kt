@@ -1,0 +1,44 @@
+package com.example.calculadoradejurossimples.components
+
+
+
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.input.KeyboardType
+
+@Composable
+fun CaixaDeEntrada(label: String, placeholder: String, keyboardType: KeyboardType, value: String, corTema: Color, modifier: Modifier,
+                   atualizarValor: (String) -> Unit) {
+    OutlinedTextField(
+        label = {
+            Text(
+                text = label
+            )
+        },
+        placeholder = {
+            Text(
+                text = placeholder
+            )
+        },
+        value = value,
+        onValueChange = {
+            atualizarValor(it)
+        },
+        keyboardOptions = KeyboardOptions(
+            keyboardType = keyboardType
+        ),
+        modifier = modifier,
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = corTema,
+            unfocusedBorderColor = corTema
+        ),
+        shape = CircleShape
+    )
+}
